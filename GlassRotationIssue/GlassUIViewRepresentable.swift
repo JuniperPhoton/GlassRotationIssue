@@ -6,6 +6,23 @@
 //
 import SwiftUI
 
+#if canImport(UIKit)
+extension View {
+    func glassEffectUsingUIKit(
+        shape: some Shape,
+        regular: Bool = true,
+        tintColor: UIColor? = nil
+    ) -> some View {
+        self.background(
+            GlassUIViewRepresentable(
+                shape: shape,
+                regular: regular,
+                tintColor: tintColor
+            )
+        )
+    }
+}
+
 /// A UIViewRepresentable of a UIVisualEffectView with UIGlassEffect,
 /// which helps create a glass effect that can response to the view's rotation transformation.
 @available(iOS 26, *)
@@ -62,3 +79,4 @@ public struct GlassUIViewRepresentable<Shape: SwiftUI.Shape>: UIViewRepresentabl
         }
     }
 }
+#endif
