@@ -9,18 +9,32 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var rotation = 0.0
+    @State private var useUIKitGlass = false
     
     var body: some View {
         NavigationStack {
             VStack {
-                Text("Hello, world!")
-                    .padding()
-                    .glassEffectUsingUIKit(shape: Capsule())
-                    .rotationEffect(.degrees(rotation))
+                Group {
+                    if useUIKitGlass {
+                        Text("Hello, world!")
+                            .padding()
+                            .glassEffectUsingUIKit(shape: Capsule())
+                    } else {
+                        Text("Hello, world!")
+                            .padding()
+                            .glassEffect()
+                    }
+                }.rotationEffect(.degrees(rotation))
             }
             .padding()
             .toolbar {
-                Button("Rotate") { rotation += 90 }
+                ToolbarItem {
+                    Button("Rotate") { rotation += 90 }
+                }
+                ToolbarSpacer()
+                ToolbarItem {
+                    Toggle("Use UIKit Glass", isOn: $useUIKitGlass)
+                }
             }
             .animation(.default.speed(1), value: rotation)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
